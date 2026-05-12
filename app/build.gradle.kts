@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.github.carolinapacifico.crypto_monitor"
+    namespace = "com.github.rafaelscharlack.crypto_monitor"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.github.carolinapacifico.crypto_monitor"
+        applicationId = "com.github.rafaelscharlack.crypto_monitor"
         minSdk = 24
         targetSdk = 35
         versionCode = 1

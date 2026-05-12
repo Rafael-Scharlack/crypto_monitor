@@ -1,4 +1,4 @@
-package com.github.carolinapacifico.crypto_monitor.model
+package com.github.rafaelscharlack.crypto_monitor.model
 
 class TickerResponse(
     val ticker: Ticker

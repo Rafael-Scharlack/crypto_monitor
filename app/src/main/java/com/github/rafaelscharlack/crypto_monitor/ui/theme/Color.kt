@@ -1,4 +1,4 @@
-package com.github.carolinapacifico.crypto_monitor.ui.theme
+package com.github.rafaelscharlack.crypto_monitor.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

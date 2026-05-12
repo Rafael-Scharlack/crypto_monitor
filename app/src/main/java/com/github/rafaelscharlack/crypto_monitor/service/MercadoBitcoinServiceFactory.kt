@@ -1,4 +1,4 @@
-package com.github.carolinapacifico.crypto_monitor.service
+package com.github.rafaelscharlack.crypto_monitor.service
 
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory

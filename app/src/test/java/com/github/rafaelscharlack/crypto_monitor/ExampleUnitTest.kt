@@ -1,4 +1,4 @@
-package com.github.carolinapacifico.crypto_monitor
+package com.github.rafaelscharlack.crypto_monitor
 
 import org.junit.Test
 

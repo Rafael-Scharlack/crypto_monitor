@@ -1,4 +1,4 @@
-package com.github.carolinapacifico.crypto_monitor.service
+package com.github.rafaelscharlack.crypto_monitor.service
 
 import com.github.carolinapacifico.crypto_monitor.model.TickerResponse
 import retrofit2.Response
