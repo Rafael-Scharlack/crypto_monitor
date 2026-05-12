@@ -1,6 +1,6 @@
 package com.github.rafaelscharlack.crypto_monitor.service
 
-import com.github.carolinapacifico.crypto_monitor.model.TickerResponse
+import com.github.rafaelscharlack.crypto_monitor.model.TickerResponse
 import retrofit2.Response
 import retrofit2.http.GET
 

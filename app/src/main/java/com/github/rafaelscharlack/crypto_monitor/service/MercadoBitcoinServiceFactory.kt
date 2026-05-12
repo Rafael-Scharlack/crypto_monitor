@@ -1,7 +1,13 @@
-package com.github.rafaelscharlack.crypto_monitor.service
+package com.github.rafaelscharlack.crypto_monitor
 
+import com.github.rafaelscharlack.crypto_monitor.service.MercadoBitcoinService
+import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import java.security.cert.X509Certificate
+import javax.net.ssl.SSLContext
+import javax.net.ssl.TrustManager
+import javax.net.ssl.X509TrustManager
 
 class MercadoBitcoinServiceFactory {
 
@@ -9,8 +15,25 @@ class MercadoBitcoinServiceFactory {
         val retrofit = Retrofit.Builder()
             .baseUrl("https://www.mercadobitcoin.net/")
             .addConverterFactory(GsonConverterFactory.create())
+            .client(unsafeOkHttpClient())
             .build()
 
         return retrofit.create(MercadoBitcoinService::class.java)
+    }
+
+    private fun unsafeOkHttpClient(): OkHttpClient {
+        val trustAllCerts = arrayOf<TrustManager>(object : X509TrustManager {
+            override fun checkClientTrusted(chain: Array<X509Certificate>, authType: String) {}
+            override fun checkServerTrusted(chain: Array<X509Certificate>, authType: String) {}
+            override fun getAcceptedIssuers(): Array<X509Certificate> = arrayOf()
+        })
+
+        val sslContext = SSLContext.getInstance("SSL")
+        sslContext.init(null, trustAllCerts, java.security.SecureRandom())
+
+        return OkHttpClient.Builder()
+            .sslSocketFactory(sslContext.socketFactory, trustAllCerts[0] as X509TrustManager)
+            .hostnameVerifier { _, _ -> true }
+            .build()
     }
 }
